@@ -44,6 +44,7 @@
           </div>
         </div>
       @else
+        <h1 class="sr-only">{{ $hero->company_name ?? t('meta_og_title') }}</h1>
         <div class="relative w-full h-[60vh] md:h-screen min-h-[400px] bg-slate-200 overflow-hidden"
           x-data="{
               activeSlide: 0,
@@ -74,7 +75,7 @@
               <div class="w-full absolute inset-0 flex flex-col justify-end p-4 pb-20 md:p-12 md:pr-48 text-white">
                 <div class="flex justify-between items-end">
                   <div class="drop-shadow-lg shadow-black w-full">
-                    <h2 class="text-3xl md:text-6xl font-bold mb-2 md:mb-4 leading-tight">{{ $slide['title'] }}</h2>
+                    <p class="text-3xl md:text-6xl font-bold mb-2 md:mb-4 leading-tight">{{ $slide['title'] }}</p>
                     <p class="text-base md:text-2xl line-clamp-2 md:line-clamp-none">{{ $slide['subtitle'] }}</p>
                   </div>
                 </div>
@@ -139,7 +140,7 @@
     {{-- Category --}}
     <section class="main-wrapper mt-24 md:mt-32 gap-8 px-4 space-y-12">
       <div class="w-full text-center space-y-2">
-        <p class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('segment_subtitle') }}</p>
+        <h2 class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('segment_subtitle') }}</h2>
         <p class="text-4xl font-semibold text-slate-700 font-jakarta">{{ t('segment_title') }}</p>
       </div>
       <div class="w-full bg-white">
@@ -152,15 +153,17 @@
                 loading="lazy" decoding="async" class="h-full w-full object-cover" />
               <div class="absolute inset-0 bg-black/30"></div>
               <div class="absolute bottom-0 left-0 flex h-full w-full flex-col justify-between p-6">
-                <div class="text-4xl font-black leading-none text-white uppercase w-min">
+                <h3 class="text-4xl font-black leading-none text-white uppercase w-min">
                   {{ t('brand_spark_robotics') }}
-                </div>
+                </h3>
                 <div>
-                  <a href="{{ localized_route('products.index', ['categories' => [$categories->get(0)->id]]) }}"
-                    class="inline-block text-balance text-2xl font-bold uppercase leading-tight tracking-tight border-b-2 border-b-transparent hover:border-white text-slate-100 hover:text-white hover:bg-slate-800/30 pl-2 pr-2 cursor-pointer">
-                    <span class="align-middle">{{ $categories->get(0)->name }}</span>
-                    <x-icons.arrow-up-right class="inline-block h-8 w-8 align-middle" />
-                  </a>
+                  <h3 class="text-2xl font-bold uppercase leading-tight tracking-tight">
+                    <a href="{{ localized_route('products.index', ['categories' => [$categories->get(0)->id]]) }}"
+                      class="inline-block text-balance border-b-2 border-b-transparent hover:border-white text-slate-100 hover:text-white hover:bg-slate-800/30 pl-2 pr-2 cursor-pointer">
+                      <span class="align-middle">{{ $categories->get(0)->name }}</span>
+                      <x-icons.arrow-up-right class="inline-block h-8 w-8 align-middle" />
+                    </a>
+                  </h3>
                 </div>
               </div>
             </div>
@@ -173,11 +176,13 @@
                 loading="lazy" decoding="async" class="h-full w-full object-cover" />
               <div class="absolute inset-0 bg-black/10"></div>
               <div class="absolute bottom-4 mx-4">
-                <a href="{{ localized_route('products.index', ['categories' => [$categories->get(1)->id]]) }}"
-                  class="inline-block text-balance text-2xl font-bold uppercase leading-tight tracking-tight border-b-2 border-b-transparent hover:border-white text-slate-100 hover:text-white hover:bg-slate-800/30 pl-2 pr-2 cursor-pointer">
-                  <span class="align-middle">{{ $categories->get(1)->name }}</span>
-                  <x-icons.arrow-up-right class="inline-block h-8 w-8 align-middle" />
-                </a>
+                <h3 class="text-2xl font-bold uppercase leading-tight tracking-tight">
+                  <a href="{{ localized_route('products.index', ['categories' => [$categories->get(1)->id]]) }}"
+                    class="inline-block text-balance border-b-2 border-b-transparent hover:border-white text-slate-100 hover:text-white hover:bg-slate-800/30 pl-2 pr-2 cursor-pointer">
+                    <span class="align-middle">{{ $categories->get(1)->name }}</span>
+                    <x-icons.arrow-up-right class="inline-block h-8 w-8 align-middle" />
+                  </a>
+                </h3>
               </div>
             </div>
           @endif
@@ -213,11 +218,13 @@
                 loading="lazy" decoding="async" class="h-full w-full object-cover" />
               <div class="absolute inset-0 bg-black/10"></div>
               <div class="absolute bottom-4 mx-4">
-                <a href="{{ localized_route('products.index', ['categories' => [$categories->get(2)->id]]) }}"
-                  class="inline-block text-balance text-2xl font-bold uppercase leading-tight tracking-tight border-b-2 border-b-transparent hover:border-white text-slate-100 hover:text-white hover:bg-slate-800/30 pl-2 pr-2 cursor-pointer">
-                  <span class="align-middle">{{ $categories->get(2)->name }}</span>
-                  <x-icons.arrow-up-right class="inline-block h-8 w-8 align-middle" />
-                </a>
+                <h3 class="text-2xl font-bold uppercase leading-tight tracking-tight">
+                  <a href="{{ localized_route('products.index', ['categories' => [$categories->get(2)->id]]) }}"
+                    class="inline-block text-balance border-b-2 border-b-transparent hover:border-white text-slate-100 hover:text-white hover:bg-slate-800/30 pl-2 pr-2 cursor-pointer">
+                    <span class="align-middle">{{ $categories->get(2)->name }}</span>
+                    <x-icons.arrow-up-right class="inline-block h-8 w-8 align-middle" />
+                  </a>
+                </h3>
               </div>
             </div>
           @endif
@@ -230,7 +237,7 @@
     {{-- Products --}}
     <section class="main-wrapper mt-24 md:mt-32 space-y-2 px-4">
       <div class="mb-2">
-        <p class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('productsIndex_title') }}</p>
+        <h2 class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('productsIndex_title') }}</h2>
       </div>
       <div class="flex justify-between items-center">
         <p class="text-4xl font-semibold text-slate-700 font-jakarta">{{ t('productsIndex_subtitle') }}</p>
@@ -292,8 +299,8 @@
     <section class="bg-white mt-24 md:mt-32 antialiased">
       <div class="main-wrapper px-4">
         <div class="max-w-2xl">
-          <p class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('chooseUs_title') }}</p>
-          <h2 class="mt-2 text-4xl font-semibold text-slate-700 font-jakarta">{{ t('chooseUs_subtitle') }}</h2>
+          <h2 class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('chooseUs_title') }}</h2>
+          <p class="mt-2 text-4xl font-semibold text-slate-700 font-jakarta">{{ t('chooseUs_subtitle') }}</p>
         </div>
         <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div class="flex flex-col gap-6 lg:col-span-2">
@@ -347,10 +354,10 @@
           </div>
         </div>
         <div class="mt-10 space-y-8">
-          <p class="text-center text-2xl font-semibold text-slate-700">{{ t('chooseUs_brand') }}</p>
+          <h2 class="text-center text-2xl font-semibold text-slate-700">{{ t('chooseUs_brand') }}</h2>
           <div class="flex flex-wrap items-center justify-center gap-4 md:gap-12">
             @foreach ($brands as $item)
-              <a href="{{ $item->website }}" target="_blank" rel="noopener noreferrer"> 
+              <a href="{{ $item->website }}" target="_blank" rel="noopener noreferrer">
                 <img src="{{ Storage::url($item->logo_path) }}" alt="{{ $item->name }}"
                   class="h-6 md:h-10 w-auto duration-200 hover:scale-105" />
               </a>
@@ -410,7 +417,7 @@
     {{-- Latest blog --}}
     <section class="main-wrapper py-24 md:py-32 px-4">
       <div class="mb-2">
-        <p class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('blogIndex_title') }}</p>
+        <h2 class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('blogIndex_title') }}</h2>
       </div>
       <div class="flex justify-between items-end">
         <p class="text-4xl font-semibold text-slate-700 font-jakarta">{{ t('blogIndex_subtitle') }}</p>
@@ -435,10 +442,13 @@
             @endif
 
             <div class="px-2 py-4 flex-grow">
-              <a href="{{ localized_route('news.detail', $item->slug) }}"
-                class="line-clamp-3 text-xl font-semibold text-slate-700 hover:text-sky-600 cursor-pointer hover:underline">
-                {{ $item->title }}
-              </a>
+              {{-- Article Titles correctly set to H3 --}}
+              <h3 class="line-clamp-3 text-xl font-semibold text-slate-700">
+                <a href="{{ localized_route('news.detail', $item->slug) }}"
+                  class="hover:text-sky-600 cursor-pointer hover:underline">
+                  {{ $item->title }}
+                </a>
+              </h3>
               <p class="text-slate-600 mt-2">
                 {{ app()->getLocale() === 'id' ? $item->updated_at->translatedFormat('d F Y') : $item->updated_at->format('F d, Y') }}
               </p>
