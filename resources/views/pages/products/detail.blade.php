@@ -48,14 +48,13 @@
     {{-- Product Description --}}
     <section class="main-wrapper mt-24 md:mt-32 px-4">
       <div class="max-w-4xl mx-auto text-center mb-6">
-        <div class="w-full text-center space-y-4">
-          {{-- Mengubah tag <p> menjadi <h1> untuk SEO --}}
+        <div class="w-full space-y-4">
           <h1
             class="bg-linear-to-r from-sky-600 to-teal-500 bg-clip-text text-5xl font-semibold text-transparent md:text-6xl">
             {{ $product->title }}
           </h1>
 
-          <div class="text-lg font-medium text-slate-700">
+          <div class="text-lg font-medium text-slate-700 content-html">
             {!! $product->content !!}
           </div>
 
@@ -107,7 +106,7 @@
             }
         }">
         <div
-          class="no-scrollbar order-1 mt-0 -mr-[calc(50vw-50%)] flex w-auto gap-4 overflow-x-auto pr-4 pb-2 lg:order-2 lg:-mt-12 lg:flex-1 lg:pb-0"
+          class="no-scrollbar order-1 mt-0 -mr-[calc(50vw-50%)] flex w-auto gap-4 overflow-x-auto pr-6 md:pr-10 pb-2 lg:order-2 lg:-mt-12 lg:flex-1 lg:pb-0"
           x-ref="slider" @mousedown="startDragging" @mouseleave="stopDragging" @mouseup="stopDragging" @mousemove="drag"
           @touchstart="startDragging" @touchend="stopDragging" @touchmove="drag">
           @foreach ($product->showcase_images as $item)
@@ -166,7 +165,6 @@
               </span>
             </div>
           </a>
-
           <div class="font-mono mt-2">
             {{ $product->size }}
           </div>
@@ -311,7 +309,8 @@
     <section class="bg-radial-[at_50%_75%] from-sky-400 via-sky-600 to-sky-800 to-90% py-20 md:py-32 px-4">
       <div class="flex flex-col lg:flex-row gap-6 items-center justify-between main-wrapper px-4">
         <div class="max-w-xl">
-          <h2 class="text-5xl font-medium font-jakarta text-slate-50 mb-4 max-w-3xl mx-auto">{{ t('productsPage_cta_title') }}</h2>
+          <h2 class="text-5xl font-medium font-jakarta text-slate-50 mb-4 max-w-3xl mx-auto">
+            {{ t('productsPage_cta_title') }}</h2>
           <p class="text-xl font-jakarta text-slate-100 mb-6 max-w-3xl mx-auto">{{ t('productsPage_cta_subtitle') }}</p>
         </div>
         <div class="flex justify-center gap-4">

@@ -23,8 +23,8 @@
     </div>
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent z-10">
     </div>
-    <div class="relative z-20 w-fit p-6 md:p-10">
-      <div class="space-y-2 w-full md:max-w-1/2">
+    <div class="relative z-20 w-full p-6 md:p-10">
+      <div class="space-y-2 w-full md:max-w-2/3">
         <h1 class="text-5xl md:text-6xl font-medium font-jakarta text-white">{{ $title }}</h1>
         <p class="text-xl font-medium text-slate-100">{{ $subtitle }}</p>
         <div class="flex gap-2 items-center pt-2">

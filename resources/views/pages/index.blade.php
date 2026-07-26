@@ -19,9 +19,9 @@
                 {{ $designation }}
               </span>
             </div>
-            <h2 class="text-5xl md:text-6xl font-medium font-jakarta text-white mb-4">
+            <h1 class="text-5xl md:text-6xl font-medium font-jakarta text-white mb-4">
               {{ $hero->company_name }}
-            </h2>
+            </h1>
             <p class="text-xl font-jakarta text-slate-100 italic mb-6">
               {{ $tagline }}
             </p>
@@ -72,7 +72,7 @@
               <div class="w-full absolute inset-0 flex flex-col justify-end p-4 pb-20 md:p-12 md:pr-48 text-white">
                 <div class="flex justify-between items-end">
                   <div class="drop-shadow-lg shadow-black w-full">
-                    <h1 class="text-3xl md:text-6xl font-bold mb-2 md:mb-4 leading-tight">{{ $slide['title'] }}</h1>
+                    <h2 class="text-3xl md:text-6xl font-bold mb-2 md:mb-4 leading-tight">{{ $slide['title'] }}</h2>
                     <p class="text-base md:text-2xl line-clamp-2 md:line-clamp-none">{{ $slide['subtitle'] }}</p>
                   </div>
                 </div>
@@ -147,8 +147,8 @@
           @if (null !== $categories->get(0))
             <div class="relative overflow-hidden col-span-2 rounded-2xl md:col-span-4 lg:col-span-5 md:row-span-2 block">
               <img src="{{ Storage::url($categories->get(0)->image) }}" alt="{{ $categories->get(0)->name }}"
-                loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500" />
-              <div class="absolute inset-0 bg-black/30 transition-colors"></div>
+                loading="lazy" decoding="async" class="h-full w-full object-cover" />
+              <div class="absolute inset-0 bg-black/30"></div>
               <div class="absolute bottom-0 left-0 flex h-full w-full flex-col justify-between p-6">
                 <div class="text-4xl font-black leading-none text-white uppercase w-min">
                   {{ t('brand_spark_robotics') }}
@@ -296,7 +296,7 @@
         <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div class="flex flex-col gap-6 lg:col-span-2">
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <a href="https://enterprise.dji.com/find-a-dealer" target="_blank"
+              <a href="https://enterprise.dji.com/find-a-dealer" target="_blank" rel="noopener noreferrer"
                 class="rounded-3xl bg-white p-8 ring-1 ring-slate-200 transition-all hover:bg-slate-100 cursor-pointer hover:shadow-lg group">
                 <div class="mb-4">
                   <x-icons.rosette-discount-check class="h-12 w-12 text-slate-600 group-hover:text-sky-700" />
@@ -313,7 +313,7 @@
                 <p class="text-sm leading-6 text-slate-600">{{ t('chooseUs_solutions_description') }}</p>
               </a>
             </div>
-            <a href="https://maps.app.goo.gl/ibwKNihvTNtdMVzY7" target="_blank"
+            <a href="https://maps.app.goo.gl/ibwKNihvTNtdMVzY7" target="_blank" rel="noopener noreferrer"
               class="flex-1 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200 transition-all hover:bg-slate-100 cursor-pointer hover:shadow-lg group">
               <div class="mb-4">
 
@@ -348,7 +348,7 @@
           <p class="text-center text-2xl font-semibold text-slate-700">{{ t('chooseUs_brand') }}</p>
           <div class="flex flex-wrap items-center justify-center gap-4 md:gap-12">
             @foreach ($brands as $item)
-              <a href="{{ $item->website }}" target="_blank">
+              <a href="{{ $item->website }}" target="_blank" rel="noopener noreferrer"> 
                 <img src="{{ Storage::url($item->logo_path) }}" alt="{{ $item->name }}"
                   class="h-6 md:h-10 w-auto duration-200 hover:scale-105" />
               </a>

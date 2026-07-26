@@ -72,8 +72,8 @@
 
     <div class="main-wrapper mx-auto px-4 flex items-center justify-between relative z-50">
       <div class="flex items-center gap-8 text-slate-700 ">
-        <a href="/" class="font-light grid -space-y-2 relative z-50">
-          <img src="{{ asset('images/spark.png') }}" class="h-10 w-auto" alt="">
+        <a href="{{ localized_route('home') }}" class="font-light grid -space-y-2 relative z-50">
+          <img src="{{ asset('images/spark.png') }}" class="h-10 w-auto" alt="SPARK Robotics">
         </a>
 
         <div class="hidden lg:flex items-center gap-2 text-base font-semibold tracking-normal leading-[24px]">
@@ -134,7 +134,7 @@
 
       <div class="hidden lg:flex items-center gap-2">
         <a href="https://wa.me/send?phone={{ $contact->whatsapp }}&text={{ urlencode($contact->whatsapp_message) }}"
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
           class="group flex items-center gap-2 text-white pl-1 pr-3 py-2 bg-emerald-600 hover:bg-emerald-700 
            rounded-xl transition-all duration-300 [transition-timing-function:cubic-bezier(0.175,0.885,0.32,1.275)] active:-translate-y-1 active:scale-x-90 active:scale-y-110 ease-out hover:pl-4 cursor-pointer">
           <span
@@ -237,7 +237,7 @@
             </a>
           </div>
           <a href="https://wa.me/send?phone={{ $contact->whatsapp }}&text=Halo%2C%20saya%20sedang%20melihat%20layanan%20di%20website%20Anda%20https%3A%2F%2Fsparkrobotics.id.%20Saya%20ingin%20berdiskusi%20lebih%20lanjut"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             class="group flex items-center gap-2 text-white pl-1 pr-3 py-2 bg-emerald-600 hover:bg-emerald-700 
              rounded-xl click-animate hover:pl-4 cursor-pointer">
             <span

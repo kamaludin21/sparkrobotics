@@ -55,10 +55,15 @@ class ProductForm
                             ->required(),
                         RichEditor::make($tab->makeName('content'))
                             ->label('Konten/Deskripsi')
+                            ->toolbarButtons([
+                                ['bold', 'italic', 'underline', 'strike', 'subscript', 'superscript', 'link'],
+                                ['alignStart', 'alignCenter', 'alignEnd'],
+                                ['undo', 'redo'],
+                            ])
                             ->required(),
                     ])
                     ->columnSpanFull(),
-                Grid::make(2)
+                Grid::make(1)
                     ->schema([
                         Select::make('categories')
                             ->relationship(
@@ -83,7 +88,6 @@ class ProductForm
                             ->native(false)
                             ->preload(),
                     ]),
-
                 Grid::make(3)
                     ->schema([
                         Select::make('hero_media_type')
