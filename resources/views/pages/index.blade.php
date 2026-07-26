@@ -1,5 +1,7 @@
 @extends('layout.app', ['activePage' => 'home'])
 
+@section('title', t('meta_og_title'))
+
 @section('content')
   <main class="">
     {{-- Hero Section CTA --}}

@@ -24,8 +24,8 @@ rm -rf node_modules
 
 ### 5. Bersihkan dan buat ulang cache Laravel dan FilamentPHP
 php artisan optimize:clear
-php artisan optimize
 php artisan filament:optimize-clear
+php artisan optimize
 php artisan filament:optimize
 
 ### 7. Restart queue worker agar memuat kode terbaru
