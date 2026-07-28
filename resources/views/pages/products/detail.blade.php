@@ -1,7 +1,5 @@
 @php
   $mediaType = $product->hero_media_type ?? 'image';
-
-  // Tentukan sumber (src) berdasarkan tipe media yang dipilih
   if ($mediaType === 'image') {
       $src = $product->hero_image_path ? Storage::url($product->hero_image_path) : null;
   } else {
@@ -14,7 +12,7 @@
       'alt' => $product->title ?? 'Product Media',
   ];
 
-  // Persiapan data untuk SEO Schema Markup (JSON-LD)
+  // data untuk SEO Schema Markup (JSON-LD)
   $productSchema = [
       '@context' => 'https://schema.org',
       '@type' => 'Product',
@@ -25,7 +23,7 @@
           '@type' => 'Brand',
           'name' => 'SPARK Robotics',
       ],
-      'sku' => $product->slug, // atau $product->id jika ada
+      'sku' => $product->slug,
   ];
 @endphp
 
@@ -53,11 +51,9 @@
             class="bg-linear-to-r from-sky-600 to-teal-500 bg-clip-text text-5xl font-semibold text-transparent md:text-6xl">
             {{ $product->title }}
           </h1>
-
           <div class="text-lg font-medium text-slate-700 content-html">
             {!! $product->content !!}
           </div>
-
         </div>
       </div>
     </section>
@@ -159,7 +155,7 @@
           <a href="{{ Storage::url($product->datasheet_file_path) }}" download>
             <div
               class="border-b hover:bg-slate-300 cursor-pointer border-slate-400 border-dashed w-fit flex items-center gap-1 pb-1">
-              Reach <span class="italic">{{ $product->title }}</span> Datasheet
+              Reach <span class="font-mono font-semibold">{{ $product->title }}</span> Datasheet
               <span class="">
                 <x-icons.download class="h-5 w-auto" />
               </span>
