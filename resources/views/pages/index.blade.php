@@ -24,7 +24,7 @@
             <h1 class="text-5xl md:text-6xl font-medium font-jakarta text-white mb-4">
               {{ $hero->company_name }}
             </h1>
-            <p class="text-xl font-jakarta text-slate-100 italic mb-6">
+            <p class="text-xl font-jakarta text-slate-100 mb-6">
               {{ $tagline }}
             </p>
             <div class="flex justify-center gap-2 md:gap-4">
@@ -325,7 +325,7 @@
             <a href="https://maps.app.goo.gl/ibwKNihvTNtdMVzY7" target="_blank" rel="noopener noreferrer"
               class="flex-1 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200 transition-all hover:bg-slate-100 cursor-pointer hover:shadow-lg group">
               <div class="mb-4">
-
+                <x-icons.map-pin class="h-12 w-12 text-slate-600 group-hover:text-sky-700" />
               </div>
               <h3 class="mb-1 text-2xl font-semibold text-slate-700">{{ t('chooseUs_support') }}</h3>
               <p class="max-w-xl text-sm leading-6 text-slate-600">{{ t('chooseUs_support_description') }}</p>

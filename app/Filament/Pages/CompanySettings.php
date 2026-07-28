@@ -112,7 +112,6 @@ class CompanySettings extends SettingsPage
                                             ->required()
                                             ->toolbarButtons([
                                                 'bold',
-                                                'italic',
                                                 'underline',
                                                 'bulletList',
                                                 'orderedList',
@@ -129,7 +128,6 @@ class CompanySettings extends SettingsPage
                                             ->label('Description (EN)')
                                             ->toolbarButtons([
                                                 'bold',
-                                                'italic',
                                                 'underline',
                                                 'bulletList',
                                                 'orderedList',

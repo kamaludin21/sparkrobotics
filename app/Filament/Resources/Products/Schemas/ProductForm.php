@@ -56,7 +56,7 @@ class ProductForm
                         RichEditor::make($tab->makeName('content'))
                             ->label('Konten/Deskripsi')
                             ->toolbarButtons([
-                                ['bold', 'italic', 'underline', 'strike', 'subscript', 'superscript', 'link'],
+                                ['bold', 'underline', 'strike', 'subscript', 'superscript', 'link'],
                                 ['alignStart', 'alignCenter', 'alignEnd'],
                                 ['undo', 'redo'],
                             ])

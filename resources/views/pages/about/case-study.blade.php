@@ -25,7 +25,7 @@
       <figure class="relative mb-4">
         <img :src="images[activeImage].url" :alt="images[activeImage].caption"
           class="w-full h-auto aspect-[16/9] object-cover rounded-xl shadow-lg ring ring-slate-200">
-        <figcaption x-text="images[activeImage].caption" class="mt-2 text-sm text-center text-gray-500 italic">
+        <figcaption x-text="images[activeImage].caption" class="mt-2 text-sm text-center text-gray-500">
         </figcaption>
       </figure>
 
