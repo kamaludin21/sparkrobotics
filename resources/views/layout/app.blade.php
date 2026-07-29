@@ -5,7 +5,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R76WFQ3D5G"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -14,16 +13,64 @@
       dataLayer.push(arguments);
     }
     gtag('js', new Date());
-
     gtag('config', 'G-R76WFQ3D5G');
   </script>
-
-  {{-- Clean Path for Hreflang & Canonical (Removes query params & existing locale prefixes) --}}
   @php
+    $currentLocale = app()->getLocale();
     $currentPath = request()->path();
-    $cleanPath = preg_replace('#^(en|id)/#', '', $currentPath);
-    $cleanPath = $cleanPath === '/' ? '' : '/' . $cleanPath;
-    $canonicalUrl = url($cleanPath);
+
+    // 1. Bersihkan prefix bahasa dari path saat ini
+    $cleanPath = preg_replace('#^(en|id)(/|$)#', '', $currentPath);
+    $cleanPath = ltrim($cleanPath, '/');
+
+    // Default path jika tidak ditemukan di file terjemahan
+    $enPath = $cleanPath;
+    $idPath = $cleanPath;
+
+    // Nama file terjemahan Anda adalah 'routes.php'
+    $transFile = 'routes';
+    $currentRoutes = trans($transFile);
+
+    // 2. Lakukan pencocokan path dengan file terjemahan (termasuk menangani {slug})
+    if (is_array($currentRoutes) && $cleanPath !== '') {
+        $matchedKey = null;
+        $params = [];
+
+        foreach ($currentRoutes as $key => $pattern) {
+            $regex = preg_replace('#\{[^}]+\}#', '([^/]+)', $pattern);
+
+            if (preg_match('#^' . $regex . '$#', $cleanPath, $matches)) {
+                $matchedKey = $key;
+                array_shift($matches);
+                $params = $matches;
+                break;
+            }
+        }
+
+        // 3. Jika cocok, terjemahkan ke versi EN dan ID
+        if ($matchedKey) {
+            $enRoutes = trans($transFile, [], 'en');
+            $idRoutes = trans($transFile, [], 'id');
+
+            $enPattern = $enRoutes[$matchedKey] ?? $cleanPath;
+            $idPattern = $idRoutes[$matchedKey] ?? $cleanPath;
+
+            foreach ($params as $param) {
+                $enPattern = preg_replace('#\{[^}]+\}#', $param, $enPattern, 1);
+                $idPattern = preg_replace('#\{[^}]+\}#', $param, $idPattern, 1);
+            }
+
+            $enPath = $enPattern;
+            $idPath = $idPattern;
+        }
+    }
+
+    // 4. Bangun URL Akhir (BERSIH, tanpa query string filter/search)
+    $enUrl = url($enPath);
+    $idUrl = url('id' . ($idPath ? '/' . $idPath : ''));
+
+    // 5. Tentukan Canonical URL berdasarkan bahasa saat ini
+    $canonicalUrl = $currentLocale === 'id' ? $idUrl : $enUrl;
   @endphp
 
   {{-- SEO & Open Graph Dinamis dengan Fallback Default --}}
@@ -55,9 +102,9 @@
   <meta name="author" content="{{ t('brand_spark_robotics') }}">
 
   {{-- Canonical & Hreflang --}}
-  <link rel="alternate" hreflang="en" href="{{ $canonicalUrl }}" />
-  <link rel="alternate" hreflang="id" href="{{ url('/id' . $cleanPath) }}" />
-  <link rel="alternate" hreflang="x-default" href="{{ $canonicalUrl }}" />
+  <link rel="alternate" hreflang="en" href="{{ $enUrl }}" />
+  <link rel="alternate" hreflang="id" href="{{ $idUrl }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ $enUrl }}" />
   <link rel="canonical" href="{{ $canonicalUrl }}">
 
   {{-- Favicon & Assets --}}
