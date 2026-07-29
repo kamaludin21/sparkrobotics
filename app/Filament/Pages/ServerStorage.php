@@ -12,8 +12,6 @@ class ServerStorage extends Page
     protected static string |\UnitEnum | null $navigationGroup = 'System and Settings';
 
     protected static ?string $title = 'Server Storage';
-
-    // HAPUS KATA 'static' DI SINI
     protected string $view = 'filament.pages.server-storage';
 
     protected function getViewData(): array
