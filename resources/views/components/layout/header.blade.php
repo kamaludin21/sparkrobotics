@@ -73,7 +73,7 @@
     <div class="main-wrapper mx-auto px-4 flex items-center justify-between relative z-50">
       <div class="flex items-center gap-8 text-slate-700 ">
         <a href="{{ localized_route('home') }}" class="font-light grid -space-y-2 relative z-50">
-          <img src="{{ asset('images/spark.png') }}" class="h-10 w-auto" alt="SPARK Robotics">
+          <img src="{{ asset('images/spark.webp') }}" class="h-10 w-auto" alt="SPARK Robotics">
         </a>
 
         <div class="hidden lg:flex items-center gap-2 text-base font-semibold tracking-normal leading-[24px]">

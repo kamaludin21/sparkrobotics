@@ -96,7 +96,7 @@
 
   <div class="mb-8 grid grid-cols-1 gap-8 md:grid-cols-3 md:items-center">
     <div class="flex items-center justify-center gap-2 md:justify-self-start">
-      <img src="{{ asset('images/spark-footer.png') }}" loading="lazy" class="h-10 w-auto" alt="SPARK Robotics">
+      <img src="{{ asset('images/spark-footer.webp') }}" loading="lazy" class="h-10 w-auto" alt="SPARK Robotics">
     </div>
     <nav class="flex flex-wrap justify-center gap-6 text-sm text-gray-300 md:justify-self-center">
       <a href="{{ localized_route('home') }}" class="transition hover:text-white">{{ t('footer_nav_home') }}</a>
