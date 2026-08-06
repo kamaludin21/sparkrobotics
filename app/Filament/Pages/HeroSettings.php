@@ -110,7 +110,7 @@ class HeroSettings extends SettingsPage
                                         'image/png',
                                         'image/webp',
                                     ])
-                                    ->maxSize(500)
+                                    ->maxSize(1000)
                                     ->maxImageWidth(1920)
                                     ->optimize('webp')
                                     ->disk('public')
@@ -118,7 +118,7 @@ class HeroSettings extends SettingsPage
                                     ->downloadable()
                                     ->imagePreviewHeight(150)
                                     ->helperText('Rekomendasi rasio 16:9 (1920 × 1080)')
-                                    ->hint('Max Size: 500 KB')
+                                    ->hint('Max Size: 1000 KB atau 1 MB')
                                     ->nullable(),
                                 Toggle::make('is_visible')
                                     ->label('Tampilkan Slide')

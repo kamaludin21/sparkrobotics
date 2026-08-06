@@ -17,7 +17,7 @@
           <div class="max-w-2xl mx-auto px-3 md:px-6 pt-32 rounded-lg text-center">
             <div class="inline-flex items-center gap-2 px-2 py-1 mb-6 rounded-md bg-slate-900/30">
               <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-              <span class="text-xs font-jakarta text-slate-200 uppercase  text-balance tracking-wider font-semibold">
+              <span class="text-xs font-jakarta text-slate-200 uppercase text-balance tracking-wider font-semibold">
                 {{ $designation }}
               </span>
             </div>
@@ -141,7 +141,7 @@
     <section class="main-wrapper mt-24 md:mt-32 gap-8 px-4 space-y-12">
       <div class="w-full text-center space-y-2">
         <h2 class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('segment_subtitle') }}</h2>
-        <p class="text-4xl font-semibold text-slate-700 font-jakarta">{{ t('segment_title') }}</p>
+        <p class="text-4xl font-bold text-slate-700 font-jakarta">{{ t('segment_title') }}</p>
       </div>
       <div class="w-full bg-white">
         <div class="grid grid-cols-2 gap-4 md:grid-cols-10 lg:grid-cols-12 md:grid-rows-2">
@@ -240,7 +240,7 @@
         <h2 class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('productsIndex_title') }}</h2>
       </div>
       <div class="flex justify-between items-center">
-        <p class="text-4xl font-semibold text-slate-700 font-jakarta">{{ t('productsIndex_subtitle') }}</p>
+        <p class="text-4xl font-bold text-slate-700 font-jakarta">{{ t('productsIndex_subtitle') }}</p>
         <a href="{{ localized_route('products.index') }}"
           class="hidden lg:flex items-center px-6 py-2 bg-sky-600 hover:bg-sky-700 rounded-full text-white font-medium">
           <span>{{ t('productsIndex_btn_more') }}</span>
@@ -300,7 +300,7 @@
       <div class="main-wrapper px-4">
         <div class="max-w-2xl">
           <h2 class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('chooseUs_title') }}</h2>
-          <p class="mt-2 text-4xl font-semibold text-slate-700 font-jakarta">{{ t('chooseUs_subtitle') }}</p>
+          <p class="mt-2 text-4xl font-bold text-slate-700 font-jakarta">{{ t('chooseUs_subtitle') }}</p>
         </div>
         <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div class="flex flex-col gap-6 lg:col-span-2">
@@ -420,7 +420,7 @@
         <h2 class="text-2xl text-slate-500 font-normal tracking-tight">{{ t('blogIndex_title') }}</h2>
       </div>
       <div class="flex justify-between items-end">
-        <p class="text-4xl font-semibold text-slate-700 font-jakarta">{{ t('blogIndex_subtitle') }}</p>
+        <p class="text-4xl font-bold text-slate-700 font-jakarta">{{ t('blogIndex_subtitle') }}</p>
         <a href="{{ localized_route('news.index') }}" aria-label="See more news articles"
           class="hidden lg:flex items-center px-6 py-2 bg-sky-600 hover:bg-sky-700 rounded-full text-white font-medium">
           <span>{{ t('blogIndex_btn_more') }}</span>
