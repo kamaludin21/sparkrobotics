@@ -37,7 +37,8 @@
 
       <div class=" lg:col-span-7">
         <div class="mapouter rounded-xl overflow-hidden">
-          <div class="gmap_canvas"><iframe title="SPARK Robotics office location" class="gmap_iframe" width="100%" frameborder="0"
+          <div class="gmap_canvas">
+            <iframe title="SPARK Robotics office location" loading="lazy" class="gmap_iframe" width="100%" frameborder="0"
               scrolling="no" marginheight="0" marginwidth="0"
               src="https://maps.google.com/maps?width=520&amp;height=400&amp;hl=en&amp;q=pt%20spark%20space%20indonesia&amp;t=&amp;z=12&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
             <br />
@@ -95,7 +96,7 @@
 
   <div class="mb-8 grid grid-cols-1 gap-8 md:grid-cols-3 md:items-center">
     <div class="flex items-center justify-center gap-2 md:justify-self-start">
-      <img src="{{ asset('images/spark-footer.png') }}" class="h-10 w-auto" alt="SPARK Robotics">
+      <img src="{{ asset('images/spark-footer.png') }}" loading="lazy" class="h-10 w-auto" alt="SPARK Robotics">
     </div>
     <nav class="flex flex-wrap justify-center gap-6 text-sm text-gray-300 md:justify-self-center">
       <a href="{{ localized_route('home') }}" class="transition hover:text-white">{{ t('footer_nav_home') }}</a>
