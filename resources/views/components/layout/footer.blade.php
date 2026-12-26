@@ -1,151 +1,194 @@
-<footer class="bg-black px-4 md:px-8 pt-16 pb-8 text-white md:px-16 lg:px-24">
-  <div class="mb-32 grid grid-cols-1 gap-12 lg:grid-cols-3 lg:items-start">
-
-    <div class="">
-      <h2 class="mb-8 text-3xl leading-tight font-medium md:text-5xl lg:text-5xl">
-        {{ t('brand_spark_robotics') }}
-      </h2>
-      <div class="gap-6 text-sm font-medium grid">
-        <div class="flex items-center gap-2">
-          <svg class="h-5 w-5 text-sky-600" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd"
-              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-              clip-rule="evenodd" />
-          </svg>
-          <span>{{ t('footer_1') }}</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <svg class="h-5 w-5 text-sky-600" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd"
-              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-              clip-rule="evenodd" />
-          </svg>
-          <span>{{ t('footer_2') }}</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <svg class="h-5 w-5 text-sky-600" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd"
-              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-              clip-rule="evenodd" />
-          </svg>
-          <span>{{ t('footer_3') }}</span>
-        </div>
-      </div>
+{{-- Contact --}}
+<section class="bg-neutral-900 px-4 xl:px-20 py-8">
+  <div class="mx-auto grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <div class="space-y-2 text-neutral-50">
+      <p class="text-lg font-bold text-sky-700">PT SPARK SPACE INDONESIA</p>
+      <h2 class="text-lg font-medium text-neutral-50">Bicara dengan tim kami</h2>
+      <p class="text-neutral-400 font-normal">Senin–Jumat, 09.00–17.00 WIB. <br /> WhatsApp adalah cara tercepat
+        menghubungi
+        kami.</p>
     </div>
 
-    <div class="grid grid-cols-1 gap-12 lg:col-span-2 lg:grid-cols-10">
-
-      <div class=" lg:col-span-7">
-        <div class="mapouter rounded-xl overflow-hidden">
-          <div class="gmap_canvas">
-            <iframe title="SPARK Robotics office location" loading="lazy" class="gmap_iframe" width="100%" frameborder="0"
-              scrolling="no" marginheight="0" marginwidth="0"
-              src="https://maps.google.com/maps?width=520&amp;height=400&amp;hl=en&amp;q=pt%20spark%20space%20indonesia&amp;t=&amp;z=12&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
-            <br />
-            <style>
-              .gmap_canvas {
-                overflow: hidden;
-                background: none !important;
-                width: 100%;
-                height: 400px;
-              }
-
-              .gmap_iframe {
-                height: 400px !important;
-              }
-            </style>
-          </div>
-          <style>
-            .mapouter {
-              position: relative;
-              text-align: right;
-              width: 100%;
-              height: 400px;
-            }
-          </style>
-        </div>
-      </div>
-
-      <div class="flex flex-col items-start lg:col-span-3 lg:mt-2">
-        <p class="text-lg font-semibold text-white">{{ t('footer_address') }}</p>
-        <p class="mb-6 text-lg leading-relaxed text-gray-300">{{ t('footer_address_value') }}</p>
-        <a href="https://maps.app.goo.gl/ibwKNihvTNtdMVzY7" target="_blank" rel="noopener noreferrer"
-          class="group relative inline-flex gap-1 h-12 items-center justify-center rounded-full bg-white px-5 font-medium text-slate-900">
-          <span>{{ t('footer_btn_map') }}</span>
-          <div class="relative ml-1 h-5 w-5 overflow-hidden">
-            <div class="absolute transition-all duration-200 group-hover:-translate-y-5 group-hover:translate-x-4">
-              <svg stroke-width="2" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"
-                class="h-5 w-5">
-                <path
-                  d="M3.64645 11.3536C3.45118 11.1583 3.45118 10.8417 3.64645 10.6465L10.2929 4L6 4C5.72386 4 5.5 3.77614 5.5 3.5C5.5 3.22386 5.72386 3 6 3L11.5 3C11.6326 3 11.7598 3.05268 11.8536 3.14645C11.9473 3.24022 12 3.36739 12 3.5L12 9.00001C12 9.27615 11.7761 9.50001 11.5 9.50001C11.2239 9.50001 11 9.27615 11 9.00001V4.70711L4.35355 11.3536C4.15829 11.5488 3.84171 11.5488 3.64645 11.3536Z"
-                  fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-              </svg>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 -translate-x-4">
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
-                <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0" />
-              </svg>
-            </div>
-          </div>
-        </a>
-      </div>
-
+    <div class="corner-squircle rounded-[clamp(1.5rem,4vw,3.5rem)] bg-neutral-200 p-6 relative overflow-hidden">
+      <x-icons.whatsapp-outline
+        class="h-5/6 pointer-events-none absolute -bottom-8 -right-20 md:-right-8 w-2/3 opacity-10 sm:w-1/2" />
+      <h3 class="text-base font-medium text-sky-700">Whatsapp</h3>
+      <p class="text-lg font-normal text-neutral-800"><a href="https://wa.me/" target="_blank" rel="noopener">+62
+          812-2880-0063</a></p>
+      <p class="text-sm font-medium text-neutral-600">Chat dengan tim sales &amp; support</p>
     </div>
+
+    <div class="corner-squircle rounded-[clamp(1.5rem,4vw,3.5rem)] bg-neutral-200 p-6 relative overflow-hidden">
+      <x-icons.envelope
+        class="h-5/6 pointer-events-none absolute -bottom-8 -right-20 md:-right-8 w-2/3 opacity-10 sm:w-1/2" />
+      <h3 class="text-base font-medium text-sky-700">Email</h3>
+      <p class="text-lg font-normal text-neutral-800"><a
+          href="mailto:sales@sparkroboticsid.com">sales@sparkroboticsid.com</a></p>
+      <p class="text-sm font-medium text-neutral-600">Penawaran &amp; kerja sama</p>
+    </div>
+
+    <address
+      class="corner-squircle rounded-[clamp(1.5rem,4vw,3.5rem)] bg-neutral-200 p-6 relative overflow-hidden not-italic">
+      <x-icons.building-office
+        class="h-5/6 pointer-events-none absolute -bottom-8 -right-20 md:-right-8 w-2/3 opacity-10 sm:w-1/2" />
+      <h3 class="text-base font-medium text-sky-700">Alamat Kantor</h3>
+      <p class="text-lg font-normal leading-none text-neutral-800">
+        Rukan Arjuna Niaga, Jl. Arjuna Utara No. 1B, Lt. 4, RT.6/RW.2, Duri Kepa, Kebon Jeruk, Jakarta Barat,
+        DKI Jakarta 11510, Indonesia
+      </p>
+    </address>
   </div>
+</section>
+{{-- MyFooter --}}
+<footer class="bg-neutral-950 text-white pl-4 xl:pl-20 pr-4 xl:pr-20">
+  <a id="floating-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+    aria-label="Hubungi Kami"
+    class="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-50 flex items-center gap-2 rounded-full bg-emerald-600 p-3 sm:px-5 sm:py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:bg-emerald-500 opacity-0 translate-y-4 pointer-events-none">
+    <x-icons.whatsapp class="h-6 w-6" />
+    <span>Chat dengan kami</span>
+  </a>
+  <div
+    class="corner-squircle rounded-br-[clamp(2.5rem,4vw,4rem)] grid grid-cols-1 gap-0 md:gap-24 lg:grid-cols-3 lg:items-start border-r border-b border-neutral-800 py-16 md:py-16 w-full pr-2">
 
-  <div class="mb-8 grid grid-cols-1 gap-8 md:grid-cols-3 md:items-center">
-    <div class="flex items-center justify-center gap-2 md:justify-self-start">
+    <div class="space-y-4 pb-8 md:pb-0 w-full">
       <img src="{{ asset('images/spark-footer.webp') }}" loading="lazy" class="h-10 w-auto" alt="SPARK Robotics">
+      <p class="text-neutral-400">Reseller resmi DJI Enterprise & Unitree di Indonesia. Drone, robot, dan solusi
+        end-to-end untuk industri.</p>
+
+      <p class="text-lg font-medium text-neutral-50">Ikuti Kami</p>
+      <div class="flex max-w-md flex-wrap gap-2">
+        @if ($contact->email)
+          <a href="mailto:{{ $contact->email }}" aria-label="Email"
+            class="corner-squircle inline-flex flex-auto items-center gap-2 rounded-[clamp(1.5rem,4vw,3.5rem)] border border-neutral-700 bg-neutral-800 px-4 py-2 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-900" />
+          <x-icons.envelope class="h-5 w-auto shrink-0" />
+          <span>Email</span>
+          </a>
+        @endif
+
+        @if ($contact->mobile)
+          <a href="tel:{{ preg_replace('/[^0-9+]/', '', $contact->mobile) }}" aria-label="Phone"
+            class="corner-squircle inline-flex flex-auto items-center gap-2 rounded-[clamp(1.5rem,4vw,3.5rem)] border border-neutral-700 bg-neutral-800 px-4 py-2 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-900">
+            <x-icons.phone class="h-5 w-auto shrink-0" />
+            <span>Phone</span>
+          </a>
+        @endif
+
+        @if ($contact->whatsapp)
+          <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $contact->whatsapp) }}" target="_blank"
+            rel="noopener noreferrer" aria-label="WhatsApp"
+            class="corner-squircle inline-flex flex-auto items-center gap-2 rounded-[clamp(1.5rem,4vw,3.5rem)] border border-neutral-700 bg-neutral-800 px-4 py-2 text-neutral-200 transition-colors hover:bg-emerald-700 group ">
+            <x-icons.whatsapp-outline class="h-5 w-auto shrink-0 group-hover:text-neutral-800" />
+            <span class="group-hover:text-neutral-800">WhatsApp</span>
+          </a>
+        @endif
+
+        @if ($contact->wechat)
+          <a href="{{ Str::startsWith($contact->wechat, ['http://', 'https://', 'weixin://']) ? $contact->wechat : 'weixin://dl/chat?' . $contact->wechat }}"
+            target="_blank" rel="noopener noreferrer" aria-label="WeChat"
+            class="corner-squircle inline-flex flex-auto items-center gap-2 rounded-[clamp(1.5rem,4vw,3.5rem)] border border-neutral-700 bg-neutral-800 px-4 py-2 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-900">
+            <x-icons.wechat class="h-5 w-auto shrink-0" />
+            <span>WeChat</span>
+          </a>
+        @endif
+
+        @if ($contact->instagram)
+          <a href="{{ Str::startsWith($contact->instagram, ['http://', 'https://']) ? $contact->instagram : 'https://instagram.com/' . ltrim($contact->instagram, '@') }}"
+            target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+            class="corner-squircle inline-flex flex-auto items-center gap-2 rounded-[clamp(1.5rem,4vw,3.5rem)] border border-neutral-700 bg-neutral-800 px-4 py-2 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-900">
+            <x-icons.instagram class="h-5 w-auto shrink-0" />
+            <span>Instagram</span>
+          </a>
+        @endif
+
+        @if ($contact->tiktok)
+          <a href="{{ Str::startsWith($contact->tiktok, ['http://', 'https://']) ? $contact->tiktok : 'https://www.tiktok.com/@' . ltrim($contact->tiktok, '@') }}"
+            target="_blank" rel="noopener noreferrer" aria-label="TikTok"
+            class="corner-squircle inline-flex flex-auto items-center gap-3 rounded-[clamp(1.5rem,4vw,3.5rem)] border border-neutral-700 bg-neutral-800 px-4 py-2 text-neutral-200 transition-colors hover:border-neutral-500 hover:bg-neutral-900">
+            <x-icons.tiktok class="h-5 w-auto shrink-0" />
+            <span>TikTok</span>
+          </a>
+        @endif
+      </div>
     </div>
-    <nav class="flex flex-wrap justify-center gap-6 text-sm text-gray-300 md:justify-self-center">
-      <a href="{{ localized_route('home') }}" class="transition hover:text-white">{{ t('footer_nav_home') }}</a>
-      <a href="{{ localized_route('products.index') }}"
-        class="transition hover:text-white">{{ t('footer_nav_products') }}</a>
-      <a href="{{ localized_route('solutions.index') }}"
-        class="transition hover:text-white">{{ t('footer_nav_solutions') }}</a>
-      <a href="{{ localized_route('news.index') }}" class="transition hover:text-white">{{ t('footer_nav_news') }}</a>
-    </nav>
-    <div class="flex justify-center gap-1 md:justify-self-end">
-      <a href="mailto:{{ $contact->email }}" aria-label="Email"
-        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
-        <x-icons.email class="w-auto h-5" />
-      </a>
 
-      <a href="tel:{{ preg_replace('/[^0-9+]/', '', $contact->mobile) }}" aria-label="Phone"
-        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
-        <x-icons.phone class="w-auto h-5" />
-      </a>
+    <div class="flex flex-col flex-wrap md:flex-row col-span-2 gap-4 md:gap-24 justify-start lg:justify-between">
+      <div class="space-y-2 w-fit ">
+        <p class="text-lg font-medium text-neutral-50">
+          Produk
+        </p>
+        <ul class="text-base text-neutral-400 space-y-1">
+          <li>
+            <a href="/produk/brand" class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">DJI
+              Enterprise</a>
+          </li>
+          <li>
+            <a href="/produk/brand" class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">DJI
+              Delivery</a>
+          </li>
+          <li>
+            <a href="/produk/brand" class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">Unitree</a>
+          </li>
+          <li>
+            <a href="/produk/brand" class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">QYSEA</a>
+          </li>
+          <li>
+            <a href="/produk/brand" class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">Semua
+              Produk</a>
+          </li>
+        </ul>
+      </div>
+      <div class="space-y-2 w-fit ">
+        <p class="text-lg font-medium text-neutral-50">
+          Solusi
+        </p>
+        <ul class="text-base text-neutral-400 space-y-2">
+          <li>
+            <a href="/solusi/detail"
+              class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">Engineering
+              Monitoring</a>
+          </li>
+          <li>
+            <a href="/solusi/detail"
+              class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">Intelligent Surveying and
+              Mapping</a>
+          </li>
+          <li>
+            <a href="/solusi/detail"
+              class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">Environmental Monitoring</a>
+          </li>
+        </ul>
+      </div>
+      <div class="space-y-2 w-fit pr-6">
+        <p class="text-lg font-medium text-neutral-50">
+          Perusahaan
+        </p>
+        <ul class="text-base text-neutral-400 space-y-2">
+          <li>
+            <a href="/solusi/detail" class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">Tentang
+              Kami</a>
+          </li>
+          <li>
+            <a href="/solusi/detail" class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">Studi
+              Kasus</a>
+          </li>
 
-      <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $contact->whatsapp) }}" target="_blank"
-        rel="noopener noreferrer" aria-label="WhatsApp"
-        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
-        <x-icons.whatsapp-outline class="w-auto h-6" />
-      </a>
-
-      <a href="{{ Str::startsWith($contact->wechat, ['http://', 'https://', 'weixin://']) ? $contact->wechat : 'weixin://dl/chat?' . $contact->wechat }}"
-        target="_blank" rel="noopener noreferrer" aria-label="WeChat"
-        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
-        <x-icons.wechat class="w-auto h-6" />
-      </a>
-
-      <a href="{{ Str::startsWith($contact->instagram, ['http://', 'https://']) ? $contact->instagram : 'https://instagram.com/' . ltrim($contact->instagram, '@') }}"
-        target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
-        <x-icons.instagram class="w-auto h-5" />
-      </a>
-
-      <a href="{{ Str::startsWith($contact->tiktok, ['http://', 'https://']) ? $contact->tiktok : 'https://www.tiktok.com/@' . ltrim($contact->tiktok, '@') }}"
-        target="_blank" rel="noopener noreferrer" aria-label="TikTok"
-        class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
-        <x-icons.tiktok class="w-auto h-5" />
-      </a>
+          <li>
+            <a href="/solusi/detail"
+              class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">Artikel</a>
+          </li>
+          <li>
+            <a href="/solusi/detail"
+              class="line-hover whitespace-nowrap hover:text-neutral-100 duration-200">Kontak</a>
+          </li>
+        </ul>
+      </div>
     </div>
-
   </div>
-  <hr class="my-8 border-slate-800" />
-  <div class="text-sm text-slate-200 text-center">
-    <p class="tracking-wide">&copy; 2026 PT SPARK SPACE
-      INDONESIA</p>
+  {{-- <hr class="my-8 border-slate-800" /> --}}
+  <div class="flex flex-col md:flex-row gap-4 justify-between items-center py-8">
+    <p class="tracking-wide text-sm text-neutral-400">&copy; 2026 PT SPARK SPACE
+      INDONESIA. Hak cipta dilindungi.</p>
+    <p class="text-xs font-normal text-neutral-500">DJI, Unitree, dan QYSEA adalah merek dagang milik pemiliknya
+      masing-masing.</p>
   </div>
 </footer>

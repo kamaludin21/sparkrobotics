@@ -1,4 +1,4 @@
-@php
+{{-- @php
   $locale = app()->getLocale();
   $prefix = $locale === 'en' ? '' : 'id';
   $isId = $locale === 'id';
@@ -18,27 +18,6 @@
           'title' => $isId ? 'Produk' : 'Products',
           'url' => $locale === 'en' ? route('en.products.index') : route('id.products.index', ['locale' => $locale]),
           'active_key' => 'products',
-          'children' => [],
-      ],
-      // Solusi routes.solutions
-      [
-          'title' => $isId ? 'Solusi' : 'Solutions',
-          'url' => $locale === 'en' ? route('en.solutions.index') : route('id.solutions.index', ['locale' => $locale]),
-          'active_key' => 'solutions',
-          'children' => [],
-      ],
-      // Berita
-      [
-          'title' => $isId ? 'Berita' : 'News',
-          'url' => $locale === 'en' ? route('en.news.index') : route('id.news.index', ['locale' => $locale]),
-          'active_key' => 'news',
-          'children' => [],
-      ],
-      // Tentang Kami / About Us
-      [
-          'title' => $isId ? 'Tentang Kami' : 'About Us',
-          'url' => '#', // Induk tidak dapat di-klik langsung jika berupa dropdown
-          'active_key' => ['about', 'case-studies', 'contact'],
           'children' => [
               // Profil Perusahaan
               [
@@ -64,192 +43,385 @@
               ],
           ],
       ],
+      // Solusi routes.solutions
+      [
+          'title' => $isId ? 'Solusi' : 'Solutions',
+          'url' => $locale === 'en' ? route('en.solutions.index') : route('id.solutions.index', ['locale' => $locale]),
+          'active_key' => 'solutions',
+          'children' => [
+              // Profil Perusahaan
+              [
+                  'title' => $isId ? 'Profil Perusahaan' : 'Company Profile',
+                  'url' => $locale === 'en' ? route('en.about.index') : route('id.about.index', ['locale' => $locale]),
+                  'active_key' => 'about',
+              ],
+              // Studi Kasus
+              [
+                  'title' => $isId ? 'Studi Kasus' : 'Case Studies',
+                  'url' =>
+                      $locale === 'en'
+                          ? route('en.about.case_study')
+                          : route('id.about.case_study', ['locale' => $locale]),
+                  'active_key' => 'case-studies',
+              ],
+              // Kontak
+              [
+                  'title' => $isId ? 'Kontak' : 'Contact',
+                  'url' =>
+                      $locale === 'en' ? route('en.about.contact') : route('id.about.contact', ['locale' => $locale]),
+                  'active_key' => 'contact',
+              ],
+          ],
+      ],
+      [
+          'title' => $isId ? 'Studi Kasus' : 'Case Studies',
+          'url' =>
+              $locale === 'en' ? route('en.about.case_study') : route('id.about.case_study', ['locale' => $locale]),
+          'active_key' => 'case-studies',
+          'children' => [],
+      ],
+      // Berita
+      [
+          'title' => $isId ? 'Artikel' : 'News',
+          'url' => $locale === 'en' ? route('en.news.index') : route('id.news.index', ['locale' => $locale]),
+          'active_key' => 'news',
+          'children' => [],
+      ],
+      // Tentang Kami / About Us
+      [
+          'title' => $isId ? 'Tentang Kami' : 'About Us',
+          'url' => '#', // Induk tidak dapat di-klik langsung jika berupa dropdown
+          'active_key' => ['about', 'case-studies', 'contact'],
+      ],
   ];
-@endphp
+@endphp --}}
 
-<header class="fixed top-0 left-0 w-full z-50">
-  <nav x-data="{ mobileMenuOpen: false, openMenu: null }" class="bg-white border-b border-gray-200 py-3 relative z-50">
+{{-- New Header --}}
+<header class="fixed top-0 left-0 z-50 w-full">
+  <!-- Hanya <nav> yang relative: semua panel absolute mengambil lebar dari sini -->
+  <nav class="group/nav relative shadow-xs bg-white py-3">
 
-    <div class="main-wrapper mx-auto px-4 flex items-center justify-between relative z-50">
-      <div class="flex items-center gap-8 text-slate-700 ">
-        <a href="{{ localized_route('home') }}" class="font-light grid -space-y-2 relative z-50">
+    {{-- Desktop --}}
+
+    {{-- Desktop --}}
+    <!-- Checkbox hamburger (mobile). Tanpa JS: label di bawah yang mengubah state-nya. -->
+    <input id="menu-toggle" type="checkbox" class="sr-only" aria-label="Menu" />
+
+    <div class="mx-auto flex max-w-7xl px-4 items-center justify-between">
+      <!-- ============ MOBILE: logo + hamburger ============ -->
+      <a href="#" class="font-semibold text-slate-900 md:hidden">
+        <img src="{{ asset('images/spark.webp') }}" class="h-10 w-auto" alt="SPARK Robotics">
+      </a>
+
+      <label for="menu-toggle"
+        class="-mr-2 grid size-10 cursor-pointer place-items-center rounded-lg hover:bg-neutral-100 group-has-[#menu-toggle:focus-visible]/nav:outline-2 group-has-[#menu-toggle:focus-visible]/nav:outline-sky-500 md:hidden">
+        <!-- ikon hamburger -->
+        <svg class="size-6 group-has-[#menu-toggle:checked]/nav:hidden" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <!-- ikon close -->
+        <svg class="hidden size-6 group-has-[#menu-toggle:checked]/nav:block" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </label>
+
+      <!-- ============ DESKTOP (md ke atas): hover menu ============ -->
+
+      <div class="hidden md:flex items-center">
+        {{-- {{ localized_route('home') }} --}}
+        <a href="/" class="font-light grid -space-y-2 relative z-50">
           <img src="{{ asset('images/spark.webp') }}" class="h-10 w-auto" alt="SPARK Robotics">
         </a>
+      </div>
+      <!-- TANPA gap: item harus saling menempel agar hover tidak putus saat berpindah menu.
+           Jarak dibuat lewat px-1 pada .nav-item dan mx-1 pada link biasa. -->
+      <div class="hidden items-center md:flex text-neutral-600">
+        <a href="/" class="corner-squircle rounded-xl px-2 py-1 bg-neutral-100 text-sky-700">Beranda</a>
+        <div class="nav-item group/item px-1">
+          <a href="/produk"
+            class="relative flex items-center gap-1 rounded-lg px-2 py-1 transition-colors group-focus-within/item:bg-neutral-200/60 group-focus-within/item:text-sky-600 group-hover/item:bg-neutral-200/60 group-hover/item:text-sky-600 after:absolute after:-inset-x-1 after:top-full after:h-6 hover:bg-neutral-200/50">
+            Produk
+            <svg
+              class="size-5 transition-transform duration-200 group-focus-within/item:rotate-180 group-hover/item:rotate-180"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </a>
 
-        <div class="hidden lg:flex items-center gap-2 text-base font-semibold tracking-normal leading-[24px]">
-          @foreach ($menus as $menu)
-            @php
-              $isParentActive = is_array($menu['active_key'])
-                  ? in_array($activePage, $menu['active_key'])
-                  : $activePage === $menu['active_key'];
-            @endphp
+          <!-- Panel putih per item: tinggi = auto (mengikuti konten) -->
+          <div
+            class="pointer-events-none invisible absolute top-full left-0 z-50 max-h-[calc(100vh-4rem)] w-full overflow-x-hidden overflow-y-auto border-b border-gray-200 bg-white shadow-xl group-focus-within/item:pointer-events-auto group-focus-within/item:visible group-hover/item:pointer-events-auto group-hover/item:visible px-4">
+            <div
+              class="mx-auto max-w-7xl pt-4 pb-6 transition-[translate] duration-300 ease-out [.nav-item:has(~.nav-item:hover)_&]:-translate-x-8 [.nav-item:hover~.nav-item_&]:translate-x-8">
+              {{-- Product Container --}}
+              <div class="flex w-full gap-8">
+                <div class="grid grid-cols-1 items-start h-fit gap-4 w-1/5">
+                  <a href="/produk/brand" class="py-2 border-b border-b-sky-700 flex items-center justify-between">
+                    <p class="text-sm font-medium text-sky-700">All Brands</p>
+                    <x-icons.chevrons-right class="h-5 w-auto text-sky-700" />
+                  </a>
+                  <a href="/produk/brand"
+                    class="py-1 line-hover text-neutral-600 group flex items-center justify-between cursor-pointer">
+                    <p class="text-sm font-medium group-hover:text-neutral-700">DJI Drone</p>
+                    <x-icons.chevrons-right class="invisible group-hover:visible h-5 w-auto text-neutral-800" />
+                  </a>
+                  <a href="/produk/brand"
+                    class="py-1 line-hover text-neutral-600 group flex items-center justify-between cursor-pointer">
+                    <p class="text-sm font-medium group-hover:text-neutral-700">DJI Delivery</p>
+                    <x-icons.chevrons-right class="invisible group-hover:visible h-5 w-auto text-neutral-800" />
+                  </a>
+                  <a href="/produk/brand"
+                    class="py-1 line-hover text-neutral-600 group flex items-center justify-between cursor-pointer">
+                    <p class="text-sm font-medium group-hover:text-neutral-700">UNITREE</p>
+                    <x-icons.chevrons-right class="invisible group-hover:visible h-5 w-auto text-neutral-800" />
+                  </a>
+                  <a href="/produk/brand"
+                    class="py-1 line-hover text-neutral-600 group flex items-center justify-between cursor-pointer">
+                    <p class="text-sm font-medium group-hover:text-neutral-700">QYSEA</p>
+                    <x-icons.chevrons-right class="invisible group-hover:visible h-5 w-auto text-neutral-800" />
+                  </a>
 
-            <div class="relative flex justify-center">
-              @if (empty($menu['children']))
-                <a href="{{ $menu['url'] }}"
-                  class="hover:bg-slate-200/50 rounded-lg px-2 py-1 {{ $isParentActive ? 'text-sky-600 font-semibold relative' : 'hover:text-sky-600 transition-colors' }}">
-                  <span class="relative z-10 text-lg">{{ $menu['title'] }}</span>
-                  @if ($isParentActive)
-                    <div class="absolute top-0 left-0 w-4 h-4 rounded-full bg-amber-400 z-0"></div>
-                  @endif
-                </a>
-              @else
-                <div @click.outside="openMenu === '{{ $menu['title'] }}' ? openMenu = null : null">
-                  <button
-                    @click.prevent="openMenu = openMenu === '{{ $menu['title'] }}' ? null : '{{ $menu['title'] }}'"
-                    class="hover:bg-slate-200/50 rounded-lg px-2 py-1 flex items-center gap-1 transition-colors focus:outline-none {{ $isParentActive ? 'text-sky-600' : '' }}"
-                    :class="openMenu === '{{ $menu['title'] }}' ? 'text-sky-600' : 'hover:text-sky-600'">
-                    <span class="relative z-10 text-lg">{{ $menu['title'] }}</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round" class="w-5 h-5 transition-transform duration-200"
-                      :class="openMenu === '{{ $menu['title'] }}' ? 'rotate-180' : ''">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M6 9l6 6l6 -6" />
-                    </svg>
-                  </button>
+                </div>
 
-                  <div x-show="openMenu === '{{ $menu['title'] }}'"
-                    x-transition:enter="transition ease-out duration-200"
-                    x-transition:enter-start="opacity-0 translate-y-1"
-                    x-transition:enter-end="opacity-100 translate-y-0"
-                    x-transition:leave="transition ease-in duration-75" x-transition:leave-start="opacity-100"
-                    x-transition:leave-end="opacity-0" style="display: none;"
-                    class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white shadow-xl rounded-lg z-50 border border-slate-100">
-                    <div class="py-2 px-1">
-                      @foreach ($menu['children'] as $child)
-                        <a href="{{ $child['url'] }}"
-                          class="block px-4 py-2 text-sm rounded-md no-underline transition-all {{ $activePage === $child['active_key'] ? 'text-amber-500 bg-amber-50 font-bold' : 'text-slate-600 hover:bg-slate-100 hover:text-sky-600' }}">
-                          {{ $child['title'] }}
-                        </a>
-                      @endforeach
+                {{-- List of product from selector brand --}}
+                <div class="grid grid-cols-2 gap-4 w-3/5">
+                  <a href="/produk/brand/detail"
+                    class="rounded-3xl p-4 flex items-start gap-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-50 hover:border-neutral-200 cursor-pointer">
+                    <img class="w-1/3 h-full object-cover rounded-xl"
+                      src="https://sparkrobotics.id/storage/products/showcase_images/01M0S1FV1BGHMMJGFM0178QNCE.webp"
+                      alt="">
+                    <div class="w-2/3 space-y-2 place-self-center">
+                      <p class="text-lg font-semibold text-neutral-800">DJI Dock 3</p>
+                      <p class="text-sm line-clamp-3 text-neutral-600">The DJI Matrice 5TD is an enterprise-grade drone
+                        built specifically for automated, continuous "drone-in-a-box" operations alongside the DJI Dock
+                        4 platform. </p>
                     </div>
+                  </a>
+                  @for ($i = 0; $i < 3; $i++)
+                    <a href="/produk/brand/detail"
+                      class="rounded-3xl p-4 flex items-start gap-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-50 hover:border-neutral-200 cursor-pointer place-self-auto">
+                      <img class="w-1/3 h-full object-cover rounded-xl"
+                        src="https://sparkrobotics.id/storage/products/thumbnail/01M5EYF72SK69CJ1ST999KYKB3.webp"
+                        alt="">
+                      <div class="w-2/3 space-y-2 place-self-center">
+                        <p class="text-lg font-semibold text-neutral-800">DJI Dock 3</p>
+                        <p class="text-sm line-clamp-3 text-neutral-600">The DJI Matrice 5TD is an enterprise-grade
+                          drone built specifically for automated, continuous "drone-in-a-box" operations alongside the
+                          DJI Dock 4 platform. </p>
+                      </div>
+                    </a>
+                  @endfor
+                </div>
+
+                {{-- List of category --}}
+                <div class="grid grid-cols-1 items-start h-fit gap-4 w-1/5">
+                  <div class="py-1 border-b border-b-sky-700 flex items-center justify-between">
+                    <p class="text-sm font-medium text-sky-700">All Categorys</p>
+                    <x-icons.chevrons-right class="h-5 w-auto text-sky-700" />
+                  </div>
+                  <div class="py-1 line-hover text-neutral-600 group flex items-center justify-between cursor-pointer">
+                    <a href="/" class="text-sm font-medium group-hover:text-neutral-700">Accessories</a>
+                    <x-icons.chevrons-right class="invisible group-hover:visible h-5 w-auto text-neutral-800" />
+                  </div>
+                  <div class="py-1 line-hover text-neutral-600 group flex items-center justify-between cursor-pointer">
+                    <a href="/" class="text-sm font-medium group-hover:text-neutral-700">Software & Ecosystem</a>
+                    <x-icons.chevrons-right class="invisible group-hover:visible h-5 w-auto text-neutral-800" />
+                  </div>
+                  <div class="py-1 line-hover text-neutral-600 group flex items-center justify-between cursor-pointer">
+                    <a href="/" class="text-sm font-medium group-hover:text-neutral-700">Payload</a>
+                    <x-icons.chevrons-right class="invisible group-hover:visible h-5 w-auto text-neutral-800" />
+                  </div>
+                  <div class="py-1 line-hover text-neutral-600 group flex items-center justify-between cursor-pointer">
+                    <a href="/" class="text-sm font-medium group-hover:text-neutral-700">Humanoid Series</a>
+                    <x-icons.chevrons-right class="invisible group-hover:visible h-5 w-auto text-neutral-800" />
                   </div>
                 </div>
-              @endif
+
+              </div>
+
+              {{--  --}}
+              <div class="w-fit flex items-center gap-2 place-self-center pt-4">
+                <a href="/produk/brand"
+                  class="flex gap-2  items-center py-2 px-4 rounded-full bg-sky-700 text-white hover:bg-sky-800 cursor-pointer">
+                  <span>View All</span>
+                  <x-icons.narrow-right class="h-6 w-auto" />
+                </a>
+              </div>
             </div>
-          @endforeach
+          </div>
         </div>
+        <div class="nav-item group/item px-1">
+          <a href="/solusi"
+            class="relative flex items-center gap-1 rounded-lg px-2 py-1 transition-colors group-focus-within/item:bg-neutral-200/60 group-focus-within/item:text-sky-600 group-hover/item:bg-neutral-200/60 group-hover/item:text-sky-600 after:absolute after:-inset-x-1 after:top-full after:h-6 hover:bg-neutral-200/50">
+            Solusi
+            <svg
+              class="size-5 transition-transform duration-200 group-focus-within/item:rotate-180 group-hover/item:rotate-180"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </a>
+
+          <div
+            class="pointer-events-none invisible absolute top-full left-0 z-50 max-h-[calc(100vh-4rem)] w-full overflow-x-hidden overflow-y-auto border-b border-gray-200 bg-white shadow-xl group-focus-within/item:pointer-events-auto group-focus-within/item:visible group-hover/item:pointer-events-auto group-hover/item:visible">
+            <div
+              class="mx-auto max-w-7xl pt-4 pb-6 transition-[translate] duration-300 ease-out [.nav-item:has(~.nav-item:hover)_&]:-translate-x-8 [.nav-item:hover~.nav-item_&]:translate-x-8 grid grid-cols-3 gap-6">
+
+              @for ($i = 0; $i < 4; $i++)
+                <div
+                  class="rounded-3xl p-4 flex items-start gap-4 bg-neutral-50 hover:bg-neutral-100 border border-neutral-50 hover:border-neutral-200 cursor-pointer">
+                  <img class="w-1/3 h-full object-cover rounded-xl"
+                    src="https://plus.unsplash.com/premium_photo-1667511062563-9c1f21436ade?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="">
+                  <div class="w-2/3 space-y-2 place-self-center">
+                    <p class="text-lg font-semibold text-neutral-800">Engineering Monitoring</p>
+                    <p class="text-sm line-clamp-3 text-neutral-600">Our comprehensive solution for all terrain mapping
+                      needs. SPARK Monitoring utilizes advanced photogrammetry and LiDAR technology to complete tasks
+                      such as topographic surveys, asset and inventory mapping, construction progress monitoring,
+                      inventory calculations, cut-and-fill analysis, and slope monitoring. Whether for architectural
+                      design needs or site studies, we provide high-resolution data</p>
+                  </div>
+                </div>
+              @endfor
+
+            </div>
+          </div>
+        </div>
+        <a href="/studi-kasus" class="mx-1 rounded-lg px-2 py-1 hover:bg-neutral-200/50 hover:text-sky-600">Studi
+          Kasus</a>
+        <a href="/artikel" class="mx-1 rounded-lg px-2 py-1 hover:bg-neutral-200/50 hover:text-sky-600">Artikel</a>
+        <a href="/tentang-kami" class="mx-1 rounded-lg px-2 py-1 hover:bg-neutral-200/50 hover:text-sky-600">Tentang
+          Kami</a>
       </div>
 
       <div class="hidden lg:flex items-center gap-2">
-        <a href="https://wa.me/send?phone={{ $contact->whatsapp }}&text={{ urlencode($contact->whatsapp_message) }}"
-          target="_blank" rel="noopener noreferrer"
-          class="group flex items-center gap-2 text-white pl-1 pr-3 py-2 bg-emerald-600 hover:bg-emerald-700 
-           rounded-xl transition-all duration-300 [transition-timing-function:cubic-bezier(0.175,0.885,0.32,1.275)] active:-translate-y-1 active:scale-x-90 active:scale-y-110 ease-out hover:pl-4 cursor-pointer">
-          <span
-            class="max-w-0 overflow-hidden group-hover:max-w-[120px] transition-all duration-300 ease-out whitespace-nowrap">
-            Contact Us
+
+
+        <div class="inline-flex rounded-md " role="group">
+          {{-- {{ switch_language_url('id') }} --}}
+          <button type="button" onclick="window.location.href='/'"
+            class="inline-flex items-center justify-center gap-1.5 px-2 py-1.5 text-xs font-medium border border-slate-200 rounded-l-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:z-10 {{ app()->getLocale() === 'id' ? 'bg-sky-600 text-slate-100' : 'bg-white text-slate-600 hover:bg-sky-600 hover:text-slate-50' }}">
+            <span>ID</span>
+          </button>
+
+          {{-- {{ switch_language_url('en') }} --}}
+          <button type="button" onclick="window.location.href='/'"
+            class="-ml-px inline-flex items-center justify-center gap-1.5 px-2 py-1.5 text-xs font-medium border border-slate-200 rounded-r-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:z-10 {{ app()->getLocale() === 'en' ? 'bg-sky-600 text-slate-100' : 'bg-white text-slate-600 hover:bg-sky-600 hover:text-slate-50' }}">
+            <span>EN</span>
+          </button>
+        </div>
+
+        <a href="/" target="_blank" rel="noopener noreferrer"
+          class="group flex items-center gap-2 text-white px-3 py-2 bg-emerald-600 hover:bg-emerald-700 
+           corner-squircle rounded-[20px] cursor-pointer">
+          <span class="max-w-fit overflow-hidden">
+            Hubungi Kami
           </span>
-          <x-icons.whatsapp class="h-6 w-auto transition-transform duration-300" />
         </a>
-
-        <div class="flex items-center font-normal gap-1 text-base text-slate-600">
-          <a href="{{ switch_language_url('id') }}"
-            class="leading-4 flex items-center gap-0.5 px-1 hover:text-sky-600 transition-colors {{ app()->getLocale() === 'id' ? 'text-sky-600 font-medium' : '' }}">
-            <span>IDN</span>
-            <x-icons.language class="h-5 w-auto {{ app()->getLocale() === 'id' ? 'block' : 'hidden' }}" />
-          </a>
-          <div class="h-4 w-[1.5px] bg-slate-600"></div>
-          <a href="{{ switch_language_url('en') }}"
-            class="px-1 flex items-center gap-0.5 transition-colors hover:text-sky-600 {{ app()->getLocale() === 'en' ? 'text-sky-600 font-medium' : '' }}">
-            <x-icons.language class="h-5 w-auto {{ app()->getLocale() !== 'id' ? 'block' : 'hidden' }}" />
-            <span class="leading-4">ENG</span>
-          </a>
-        </div>
       </div>
-
-      <div class="flex items-center lg:hidden z-50 relative">
-        <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-slate-600 hover:text-sky-600 focus:outline-none">
-          <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-          <svg x-show="mobileMenuOpen" style="display: none;" class="w-6 h-6" fill="none" stroke="currentColor"
-            viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
     </div>
 
-    <div x-show="mobileMenuOpen" x-transition:enter="transition-opacity ease-linear duration-300"
-      x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
-      x-transition:leave="transition-opacity ease-linear duration-300" x-transition:leave-start="opacity-100"
-      x-transition:leave-end="opacity-0" @click="mobileMenuOpen = false" style="display: none;"
-      class="lg:hidden absolute top-full left-0 w-full h-screen bg-slate-900/40 backdrop-blur-sm z-40 cursor-pointer">
-    </div>
+    <div
+      class="invisible absolute top-full left-0 z-50 grid w-full grid-rows-[0fr] border-b border-gray-200 bg-white shadow-xl transition-[grid-template-rows,visibility] duration-300 group-has-[#menu-toggle:checked]/nav:visible group-has-[#menu-toggle:checked]/nav:grid-rows-[1fr] md:hidden">
+      <div class="max-h-[calc(100dvh-4.5rem)] min-h-0 overflow-x-hidden overflow-y-auto">
+        <div class="flex flex-col gap-1 p-3">
+          <a href="/"
+            class="rounded-lg px-3 py-3 font-medium hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">Beranda</a>
+          <!-- Accordion: Products -->
+          <div class="group/acc">
+            <input id="m-products" type="checkbox" class="peer sr-only" />
+            <label for="m-products"
+              class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-3 font-medium active:bg-neutral-100 group-has-[input:checked]/acc:text-sky-600 group-has-[input:focus-visible]/acc:outline-2 group-has-[input:focus-visible]/acc:outline-sky-500">
+              Produk
+              <svg class="size-5 transition-transform duration-200 group-has-[input:checked]/acc:rotate-180"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </label>
+            <div
+              class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 group-has-[input:checked]/acc:grid-rows-[1fr]">
+              <div
+                class="invisible min-h-0 overflow-hidden transition-[visibility] duration-300 group-has-[input:checked]/acc:visible">
+                <div class="mt-1 mb-2 ml-4 flex flex-col border-l border-slate-200 pl-2">
 
-    <div x-show="mobileMenuOpen" x-cloak
-      class="lg:hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 shadow-xl z-50 max-h-[calc(100vh-80px)] overflow-y-auto">
-      <div class="flex flex-col px-4 py-6 gap-6">
-        <div class="flex flex-col gap-4 text-base font-normal">
-          @foreach ($menus as $menu)
-            @php
-              $isParentActive = is_array($menu['active_key'])
-                  ? in_array($activePage, $menu['active_key'])
-                  : $activePage === $menu['active_key'];
-            @endphp
-
-            <div class="flex flex-col">
-              @if (empty($menu['children']))
-                <a href="{{ $menu['url'] }}"
-                  class="{{ $isParentActive ? 'text-sky-600 font-semibold' : 'text-slate-700' }}">
-                  {{ $menu['title'] }}
-                </a>
-              @else
-                <button @click="openMenu = (openMenu === 'm-{{ $loop->index }}' ? null : 'm-{{ $loop->index }}')"
-                  class="flex items-center justify-between w-full text-left {{ $isParentActive ? 'text-sky-600 font-semibold' : 'text-slate-700' }}">
-                  <span>{{ $menu['title'] }}</span>
-                  <svg class="w-4 h-4 transition-transform"
-                    :class="openMenu === 'm-{{ $loop->index }}' ? 'rotate-180' : ''" fill="none"
-                    stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                  </svg>
-                </button>
-
-                <div x-show="openMenu === 'm-{{ $loop->index }}'" x-collapse
-                  class="flex flex-col gap-2 pl-4 mt-2 border-l-2 border-gray-100">
-                  @foreach ($menu['children'] as $child)
-                    <a href="{{ $child['url'] }}"
-                      class="text-sm py-1 {{ $activePage === $child['active_key'] ? 'text-orange-500' : 'text-slate-600' }}">
-                      {{ $child['title'] }}
-                    </a>
-                  @endforeach
+                  <a href="/produk/brand"
+                    class="rounded-md px-3 py-2.5 text-sm text-slate-600 hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">Semua
+                    Brand</a>
+                  <a href="/produk/brand"
+                    class="rounded-md px-3 py-2.5 text-sm text-slate-600 hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">DJI
+                    Drone</a>
+                  <a href="/produk/brand"
+                    class="rounded-md px-3 py-2.5 text-sm text-slate-600 hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">DJI
+                    Delivery</a>
+                  <a href="/produk/brand"
+                    class="rounded-md px-3 py-2.5 text-sm text-slate-600 hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">Unitree</a>
+                  <a href="/produk/brand"
+                    class="rounded-md px-3 py-2.5 text-sm text-slate-600 hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">QYSEA</a>
                 </div>
-              @endif
+              </div>
             </div>
-          @endforeach
-        </div>
-        <hr class="border-gray-100">
-        <div class="flex lg:hidden items-center gap-4 justify-between">
-          <div class="flex items-center font-normal gap-1 text-base text-slate-600">
-            <a href="{{ switch_language_url('id') }}"
-              class="leading-4 flex items-center gap-0.5 px-1 hover:text-sky-600 transition-colors {{ app()->getLocale() === 'id' ? 'text-sky-600 font-medium' : '' }}">
-              <span>IDN</span>
-              <x-icons.language class="h-5 w-auto {{ app()->getLocale() === 'id' ? 'block' : 'hidden' }}" />
-            </a>
-            <div class="h-4 w-[1.5px] bg-slate-600"></div>
-            <a href="{{ switch_language_url('en') }}"
-              class="px-1 flex items-center gap-0.5 transition-colors hover:text-sky-600 {{ app()->getLocale() === 'en' ? 'text-sky-600 font-medium' : '' }}">
-              <x-icons.language class="h-5 w-auto {{ app()->getLocale() !== 'id' ? 'block' : 'hidden' }}" />
-              <span class="leading-4">ENG</span>
-            </a>
           </div>
-          <a href="https://wa.me/send?phone={{ $contact->whatsapp }}&text=Halo%2C%20saya%20sedang%20melihat%20layanan%20di%20website%20Anda%20https%3A%2F%2Fsparkrobotics.id.%20Saya%20ingin%20berdiskusi%20lebih%20lanjut"
-            target="_blank" rel="noopener noreferrer"
-            class="group flex items-center gap-2 text-white pl-1 pr-3 py-2 bg-emerald-600 hover:bg-emerald-700 
-             rounded-xl click-animate hover:pl-4 cursor-pointer">
-            <span
-              class="max-w-0 overflow-hidden group-hover:max-w-[120px] transition-all duration-300 ease-out whitespace-nowrap">
-              Contact Us
-            </span>
-            <x-icons.whatsapp class="h-6 w-auto transition-transform duration-300" />
-          </a>
+
+          <!-- Accordion: Solutions -->
+          <div class="group/acc">
+            <input id="m-solutions" type="checkbox" class="peer sr-only" />
+            <label for="m-solutions"
+              class="flex cursor-pointer items-center justify-between rounded-lg px-3 py-3 font-medium active:bg-neutral-100 group-has-[input:checked]/acc:text-sky-600 group-has-[input:focus-visible]/acc:outline-2 group-has-[input:focus-visible]/acc:outline-sky-500">
+              Solutions
+              <svg class="size-5 transition-transform duration-200 group-has-[input:checked]/acc:rotate-180"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </label>
+            <div
+              class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 group-has-[input:checked]/acc:grid-rows-[1fr]">
+              <div
+                class="invisible min-h-0 overflow-hidden transition-[visibility] duration-300 group-has-[input:checked]/acc:visible">
+                <div class="mt-1 mb-2 ml-4 flex flex-col border-l border-slate-200 pl-2">
+                  <a href="/solusi/detail"
+                    class="rounded-md px-3 py-2.5 text-sm text-slate-600 hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">Engineering
+                    Monitoring</a>
+                  <a href="/solusi/detail"
+                    class="rounded-md px-3 py-2.5 text-sm text-slate-600 hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">
+                    Intelligent Surveying and Mapping</a>
+                  <a href="/solusi/detail"
+                    class="rounded-md px-3 py-2.5 text-sm text-slate-600 hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">
+                    Environmental Monitoring</a>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="/studi-kasus"
+            class="rounded-lg px-3 py-3 font-medium hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">Studi
+            Kasus</a>
+          <a href="/artikel"
+            class="rounded-lg px-3 py-3 font-medium hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">Artikel</a>
+          <a href="/tentang-kami"
+            class="rounded-lg px-3 py-3 font-medium hover:bg-neutral-100 hover:text-sky-600 active:bg-neutral-100">Tentang
+            Kami</a>
+
+          <a href="#"
+            class="mt-2 rounded-[20px] bg-emerald-600 px-3 py-3 text-center font-medium text-white hover:bg-emerald-700">Hubungi
+            Kami</a>
         </div>
       </div>
-
     </div>
 
+    <!-- Backdrop blur (desktop): aktif saat item menu di-hover/fokus -->
+    <div
+      class="pointer-events-none absolute top-full left-0 z-40 hidden h-screen w-full bg-neutral-900/30 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-has-[.nav-item:hover,.nav-item:focus-within]/nav:opacity-100 md:block">
+    </div>
+
+    <!-- Backdrop blur (mobile): aktif saat menu terbuka; ketuk untuk menutup -->
+    <label for="menu-toggle" aria-hidden="true"
+      class="pointer-events-none absolute top-full left-0 z-40 h-screen w-full bg-neutral-900/30 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-has-[#menu-toggle:checked]/nav:pointer-events-auto group-has-[#menu-toggle:checked]/nav:opacity-100 md:hidden"></label>
   </nav>
 </header>
+{{-- New Header --}}

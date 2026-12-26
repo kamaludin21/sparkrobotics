@@ -19,7 +19,8 @@
         This page <br class="hidden md:block" /> doesn't exist.
       </p>
 
-      <a href="{{ localized_route('home') }}"
+      {{-- {{ localized_route('home') }} --}}
+      <a href="#"
         class="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md bg-slate-800 px-6 font-medium text-neutral-200 transition hover:scale-110 cursor-pointer w-max">
         <span>Back home</span>
         <div

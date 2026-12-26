@@ -10,7 +10,7 @@
 ])
 
 <section class="main-wrapper pt-20 md:pt-32 px-4">
-  <div class="relative flex h-[35rem] items-end overflow-hidden rounded-3xl">
+  <div class="relative flex h-140 items-end overflow-hidden rounded-3xl">
     <div class="absolute inset-0 w-full h-full z-0 overflow-hidden bg-slate-900">
       @if (isset($background) && $background['type'] === 'video')
         <x-ui.youtube-wrapper
@@ -21,7 +21,7 @@
           class="w-full h-full object-cover object-center" />
       @endif
     </div>
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent z-10">
+    <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent z-10">
     </div>
     <div class="relative z-20 w-full p-6 md:p-10">
       <div class="space-y-2 w-full md:max-w-2/3">

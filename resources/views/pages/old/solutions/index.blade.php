@@ -3,6 +3,7 @@
 @section('title', __('seo.nav.solutions') . ' | SPARK Robotics')
 
 @section('content')
+
   <section class="py-24 md:py-32 bg-slate-50 relative" x-data="layananSpark(@js($solutions))" wire:key="solutions-{{ app()->getLocale() }}">
     <div class="main-wrapper px-4">
       <div class="mb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12">
@@ -37,9 +38,9 @@
                 class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out">
             </div>
 
-            <div class="p-6 flex-grow flex flex-col">
+            <div class="p-6 grow flex flex-col">
               <h3 class="text-xl font-bold text-sky-600 mb-3" x-text="item.title"></h3>
-              <p class="text-slate-600 text-sm flex-grow mb-5 line-clamp-3 leading-relaxed" x-text="item.description">
+              <p class="text-slate-600 text-sm grow mb-5 line-clamp-3 leading-relaxed" x-text="item.description">
               </p>
               <div
                 class="mt-auto flex items-center text-sm font-semibold text-sky-600 group-hover:text-sky-800 transition-colors">
@@ -93,7 +94,7 @@
             </template>
           </div>
 
-          <div class="absolute inset-0 bg-gradient-to-t from-transparent to-black/40 md:hidden pointer-events-none">
+          <div class="absolute inset-0 bg-linear-to-t from-transparent to-black/40 md:hidden pointer-events-none">
           </div>
 
           <template x-if="activeItem.images && activeItem.images.length > 1">

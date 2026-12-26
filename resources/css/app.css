@@ -1,21 +1,16 @@
 @import "tailwindcss";
 @import "fonts.css";
+@plugin "@toolwind/corner-shape";
 @source "../**/*.blade.php";
+@source "../views/**/*.blade.php";
 @source "../**/*.js";
 @source "../../storage/framework/views/*.php";
 @source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
 
 @theme {
-    --font-sans:
-        "DM Sans",
-        ui-sans-serif,
-        system-ui,
-        sans-serif;
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
 
-    --font-jakarta: "Plus Jakarta Sans",
-        ui-sans-serif,
-        system-ui,
-        sans-serif;
+    --font-jakarta: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
     --animate-marquee: marquee 25s linear infinite;
 
@@ -28,8 +23,25 @@
             transform: translateX(-50%);
         }
     }
+
+    --animate-beam: beam 4s linear infinite;
+
+    @keyframes beam {
+        from {
+            offset-distance: 0%;
+        }
+
+        to {
+            offset-distance: 100%;
+        }
+    }
 }
 
+@layer components {
+    .line-hover {
+        @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-100 focus-visible:after:scale-x-100;
+    }
+}
 
 [x-cloak] {
     display: none !important;
